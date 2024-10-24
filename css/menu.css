@@ -1,0 +1,77 @@
+body {
+    background-color: #f9f9f9;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.header-box {
+    background-color: #a0a0a0;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.custom-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 20px;
+    height: 120px;
+    width: 120px;
+    margin: 15px;
+    text-align: center;
+    background-color: white;
+    color: inherit;             
+    text-decoration: none;      /
+}
+
+.custom-btn a:link,
+.custom-btn a:visited,
+.custom-btn a:hover,
+.custom-btn a:active {
+    color: inherit;             /* Keeps text color consistent */
+    text-decoration: none;      /* Keeps underline removed */
+}
+
+.icon-img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    margin-top: 15px;
+    margin-left: 5px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.custom-btn-container {
+    flex-basis: calc(50% - 30px);
+    display: flex;
+    justify-content: center;
+}
+
+.microphone-icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    margin-top: -25px;
+    vertical-align: middle;
+}
+
+.header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
