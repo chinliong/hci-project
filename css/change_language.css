@@ -1,0 +1,41 @@
+/* change_language.css */
+
+body {
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 24px;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+ul {
+    padding: 0;
+}
+
+.language-option {
+    display: block;
+    padding: 15px;
+    margin: 10px 0;
+    background-color: #e7f3ff;
+    border-radius: 10px;
+    font-size: 18px;
+    color: #000000;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+    cursor: pointer;
+}
+
+
