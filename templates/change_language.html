@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Language</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container mt-4 text-center">
+        <h2>Choose your preferred language:</h2>
+        <ul class="list-unstyled mt-3">
+            <li><a href="#" class="language-option" data-lang="en">English</a></li>
+            <li><a href="#" class="language-option" data-lang="zh">Chinese</a></li>
+            <li><a href="#" class="language-option" data-lang="ms">Melayu</a></li>
+            <li><a href="#" class="language-option" data-lang="ta">Tamil</a></li>
+            <li><a href="#" class="language-option" data-lang="hi">Hindi</a></li>
+        </ul>
+    </div>
+
+    <script>
+        // Store the selected language in local storage
+        document.querySelectorAll('.language-option').forEach(item => {
+            item.addEventListener('click', event => {
+                const language = event.target.getAttribute('data-lang');
+                localStorage.setItem('selectedLanguage', language);
+                window.location.href = "menu.html"; // Redirect to the main menu page
+            });
+        });
+    </script>
+</body>
+</html>

@@ -12,50 +12,118 @@
         <!-- Header Section -->
         <div class="header-icon mb-4">
             <img src="../images/mic.png" alt="Microphone Icon" class="microphone-icon">
-            <div class="header-box">What can I do for you today?</div>
+            <div class="header-box" id="header-text">What can I do for you today?</div>
         </div>
 
         <!-- Buttons Section -->
         <div class="row">
-            <!-- First Row -->
+            <!-- Menu Buttons -->
             <div class="custom-btn-container">
-                <a href="change-language.html" class="custom-btn">
+                <a href="change_language.html" class="custom-btn">
                     <img src="../images/language.png" alt="Change Language Icon" class="icon-img">
-                    <p>Change Language</p>
+                    <p id="change-language-text">Change Language</p>
                 </a>
             </div>
             <div class="custom-btn-container">
-                <a href="appointment.html" class="custom-btn">
+                <a href="manage-appointments.html" class="custom-btn">
                     <img src="../images/appointments.png" alt="Manage Appointments Icon" class="icon-img">
-                    <p>Manage Appointments</p>
+                    <p id="manage-appointments-text">Manage Appointments</p>
                 </a>
             </div>
             <div class="custom-btn-container">
                 <a href="manage-medications.html" class="custom-btn">
                     <img src="../images/medication.png" alt="Manage Medications Icon" class="icon-img">
-                    <p>Manage Medications</p>
+                    <p id="manage-medications-text">Manage Medications</p>
                 </a>
             </div>
             <div class="custom-btn-container">
                 <a href="alert-caregivers.html" class="custom-btn">
                     <img src="../images/caregiver.png" alt="Alert Caregivers Icon" class="icon-img">
-                    <p>Alert Caregivers</p>
+                    <p id="alert-caregivers-text">Alert Caregivers</p>
                 </a>
             </div>
             <div class="custom-btn-container">
                 <a href="bills-payments.html" class="custom-btn">
                     <img src="../images/payment.png" alt="Bills & Payments Icon" class="icon-img">
-                    <p>Bills & Payments</p>
+                    <p id="bills-payments-text">Bills & Payments</p>
                 </a>
             </div>
             <div class="custom-btn-container">
                 <a href="manage-reminders.html" class="custom-btn">
                     <img src="../images/reminder.png" alt="Manage Reminders Icon" class="icon-img">
-                    <p>Manage Reminders</p>
+                    <p id="manage-reminders-text">Manage Reminders</p>
                 </a>
             </div>
         </div>
     </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                headerText: "What can I do for you today?",
+                changeLanguage: "Change Language",
+                manageAppointments: "Manage Appointments",
+                manageMedications: "Manage Medications",
+                alertCaregivers: "Alert Caregivers",
+                billsPayments: "Bills & Payments",
+                manageReminders: "Manage Reminders"
+            },
+            zh: {
+                headerText: "今天我能为您做些什么？",
+                changeLanguage: "更改语言",
+                manageAppointments: "管理预约",
+                manageMedications: "管理药物",
+                alertCaregivers: "提醒护理人员",
+                billsPayments: "账单和支付",
+                manageReminders: "管理提醒"
+            },
+            ms: {
+                headerText: "Apa yang boleh saya bantu hari ini?",
+                changeLanguage: "Tukar Bahasa",
+                manageAppointments: "Urus Janji Temu",
+                manageMedications: "Urus Ubat-Ubatan",
+                alertCaregivers: "Maklumkan Penjaga",
+                billsPayments: "Bil & Pembayaran",
+                manageReminders: "Urus Peringatan"
+            },
+            ta: {
+                headerText: "இன்று நான் உங்களுக்கு என்ன செய்ய முடியும்?",
+                changeLanguage: "மொழியை மாற்றவும்",
+                manageAppointments: "அரங்குகளை நிர்வகிக்கவும்",
+                manageMedications: "மருந்துகளை நிர்வகிக்கவும்",
+                alertCaregivers: "எச்சரிக்கை கவனிப்பவர்",
+                billsPayments: "கட்டணங்கள் & பில்கள்",
+                manageReminders: "நினைவூட்டலை நிர்வகிக்கவும்"
+            },
+            hi: {
+                headerText: "आज मैं आपके लिए क्या कर सकता हूँ?",
+                changeLanguage: "भाषा बदलें",
+                manageAppointments: "नियुक्तियों का प्रबंधन करें",
+                manageMedications: "दवाओं का प्रबंधन करें",
+                alertCaregivers: "केयरगिवर्स को सूचित करें",
+                billsPayments: "बिल और भुगतान",
+                manageReminders: "रिमाइंडर प्रबंधित करें"
+            }
+        };
+
+        // Function to update the text based on the selected language
+        function updateLanguage() {
+            const selectedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            const text = translations[selectedLanguage] || translations.en;
+
+            document.getElementById('header-text').textContent = text.headerText;
+            document.getElementById('change-language-text').textContent = text.changeLanguage;
+            document.getElementById('manage-appointments-text').textContent = text.manageAppointments;
+            document.getElementById('manage-medications-text').textContent = text.manageMedications;
+            document.getElementById('alert-caregivers-text').textContent = text.alertCaregivers;
+            document.getElementById('bills-payments-text').textContent = text.billsPayments;
+            document.getElementById('manage-reminders-text').textContent = text.manageReminders;
+        }
+
+        // Call the function on page load
+        updateLanguage();
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
