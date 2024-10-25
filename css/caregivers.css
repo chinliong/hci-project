@@ -1,0 +1,124 @@
+body {
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-box {
+    background-color: #a0a0a0;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.custom-btn {
+    width: 80%;
+    border: 2px solid #000;
+    border-radius: 15px;
+    background-color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; 
+}
+
+.custom-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.icon-img,
+.fa-solid,
+.fa-regular,
+.fas {
+    font-size: 35px; 
+    vertical-align: middle;
+}
+
+.microphone-icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    margin-top: -25px;
+    vertical-align: middle;
+}
+
+.header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.form-control {
+    background-color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.image-upload-label {
+    cursor: pointer;
+    display: inline-block;
+    color: #6c757d; 
+}
+
+.upload-placeholder {
+    font-size: 14px;
+    color: #454e56;
+    margin-top: 5px;
+}
+
+.details-box {
+    background-color: #3e3e3e;
+    border-radius: 10px;
+    width: 100%;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.icon-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.caregiver-form {
+    border: 2px solid #6c757d; 
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f8f9fa; 
+}
+
+.delete-pic {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #6c757d; 
+    cursor: pointer;
+}
