@@ -4,49 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Set a New Reminder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../css/reminders.css">
 </head>
 <body>
     <div class="container">
+        <div class="mb-4">
+            <a href="reminders.html" class="btn btn-secondary">&larr; Back</a>
+        </div>
         <h1>Set a New Reminder</h1>
 
         <div class="chat-message">
             <div class="mic-icon">
                 <img src="../../images/mic.png" alt="Microphone">
             </div>
-            Here is a list of your current prescriptions!
+            Here is a list of current prescriptions!
         </div>
 
-        <div class="prescriptions-table">
-            <div class="prescription-row">
-                <div class="prescription-info">
-                    <div class="prescription-name">Diazepam</div>
-                    <div class="prescription-frequency">Twice daily</div>
-                </div>
-                <button class="set-reminder-btn">Set Reminder</button>
-            </div>
-            <div class="prescription-row">
-                <div class="prescription-info">
-                    <div class="prescription-name">Clozapine</div>
-                    <div class="prescription-frequency">Before meals</div>
-                </div>
-                <button class="set-reminder-btn">Set Reminder</button>
-            </div>
-            <div class="prescription-row">
-                <div class="prescription-info">
-                    <div class="prescription-name">Sertraline</div>
-                    <div class="prescription-frequency">Twice daily</div>
-                </div>
-                <button class="set-reminder-btn">Set Reminder</button>
-            </div>
-            <div class="prescription-row">
-                <div class="prescription-info">
-                    <div class="prescription-name">Paracetamol</div>
-                    <div class="prescription-frequency">Once daily</div>
-                </div>
-                <button class="set-reminder-btn">Set Reminder</button>
-            </div>
-        </div>
+        <table class="prescriptions-table">
+            <thead>
+                <tr>
+                    <th>Medication</th>
+                    <th>Frequency</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Diazepam</td>
+                    <td>Twice daily</td>
+                    <td><a href="set_reminder_time.html?med=Diazepam&frequency=twice" class="set-reminder-btn">Set Reminder</a></td>
+                </tr>
+                <tr>
+                    <td>Clozapine</td>
+                    <td>Once daily</td>
+                    <td><a href="set_reminder_time.html?med=Clozapine&frequency=once" class="set-reminder-btn">Set Reminder</a></td>
+                </tr>
+                <tr>
+                    <td>Sertraline</td>
+                    <td>Twice daily</td>
+                    <td><a href="set_reminder_time.html?med=Sertraline&frequency=twice" class="set-reminder-btn">Set Reminder</a></td>
+                </tr>
+                <tr>
+                    <td>Paracetamol</td>
+                    <td>Once daily</td>
+                    <td><a href="set_reminder_time.html?med=Paracetamol&frequency=once" class="set-reminder-btn">Set Reminder</a></td>
+                </tr>
+            </tbody>
+        </table>
 
         <div class="chat-message bottom-message">
             <div class="mic-icon">
