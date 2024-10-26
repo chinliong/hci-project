@@ -39,7 +39,7 @@
             <div class="custom-btn-container">
                 <a href="caregivers/caregivers.html" class="custom-btn">
                     <img src="../images/caregiver.png" alt="Caregivers Icon" class="icon-img">
-                    <p id="alert-caregivers-text">Caregivers</p>
+                    <p id="manage-caregivers-text">Manage Caregivers</p>
                 </a>
             </div>
             <div class="custom-btn-container">
@@ -51,7 +51,7 @@
             <div class="custom-btn-container">
                 <a href="reminders/reminders.html" class="custom-btn">
                     <img src="../images/reminder.png" alt="Manage Reminders Icon" class="icon-img">
-                    <p id="manage-reminders-text">Manage Reminders</p>
+                    <p id="manage-reminders-text">Manage Medication Reminders</p>
                 </a>
             </div>
         </div>
@@ -65,45 +65,45 @@
                 changeLanguage: "Change Language",
                 manageAppointments: "Manage Appointments",
                 manageMedications: "Manage Medications",
-                alertCaregivers: "Caregivers",
+                manageCaregivers: "Manage Caregivers",
                 billsPayments: "Bills & Payments",
-                manageReminders: "Manage Reminders"
+                manageMedicationReminders: "Manage Medication Reminders"
             },
             zh: {
                 headerText: "今天我能为您做些什么？",
                 changeLanguage: "更改语言",
                 manageAppointments: "管理预约",
                 manageMedications: "管理药物",
-                alertCaregivers: "提醒护理人员",
+                manageCaregivers: "管理护理人员",
                 billsPayments: "账单和支付",
-                manageReminders: "管理提醒"
+                manageMedicationReminders: "管理提醒药物"
             },
             ms: {
                 headerText: "Apa yang boleh saya bantu hari ini?",
                 changeLanguage: "Tukar Bahasa",
                 manageAppointments: "Urus Janji Temu",
                 manageMedications: "Urus Ubat-Ubatan",
-                alertCaregivers: "Maklumkan Penjaga",
+                manageCaregivers: "Uruskan Pengasuh",
                 billsPayments: "Bil & Pembayaran",
-                manageReminders: "Urus Peringatan"
+                manageMedicationReminders: "Urus Peringatan Ubat"
             },
             ta: {
                 headerText: "இன்று நான் உங்களுக்கு என்ன செய்ய முடியும்?",
                 changeLanguage: "மொழியை மாற்றவும்",
                 manageAppointments: "அரங்குகளை நிர்வகிக்கவும்",
                 manageMedications: "மருந்துகளை நிர்வகிக்கவும்",
-                alertCaregivers: "எச்சரிக்கை கவனிப்பவர்",
+                manageCaregivers: "பராமரிப்பாளரை நிர்வகிக்கவும்",
                 billsPayments: "கட்டணங்கள் & பில்கள்",
-                manageReminders: "நினைவூட்டலை நிர்வகிக்கவும்"
+                manageMedicationReminders: "மருந்து நினைவூட்டல்களை நிர்வகிக்கவும்"
             },
             hi: {
                 headerText: "आज मैं आपके लिए क्या कर सकता हूँ?",
                 changeLanguage: "भाषा बदलें",
                 manageAppointments: "नियुक्तियों का प्रबंधन करें",
                 manageMedications: "दवाओं का प्रबंधन करें",
-                alertCaregivers: "केयरगिवर्स को सूचित करें",
+                manageCaregivers: "देखभालकर्ता को प्रबंधित करें",
                 billsPayments: "बिल और भुगतान",
-                manageReminders: "रिमाइंडर प्रबंधित करें"
+                manageMedicationReminders: "दवा अनुस्मारक प्रबंधित करें"
             }
         };
 
@@ -116,9 +116,9 @@
             document.getElementById('change-language-text').textContent = text.changeLanguage;
             document.getElementById('manage-appointments-text').textContent = text.manageAppointments;
             document.getElementById('manage-medications-text').textContent = text.manageMedications;
-            document.getElementById('alert-caregivers-text').textContent = text.alertCaregivers;
+            document.getElementById('manage-caregivers-text').textContent = text.manageCaregivers;
             document.getElementById('bills-payments-text').textContent = text.billsPayments;
-            document.getElementById('manage-reminders-text').textContent = text.manageReminders;
+            document.getElementById('manage-reminders-text').textContent = text.manageMedicationReminders;
         }
 
         // Call the function on page load
