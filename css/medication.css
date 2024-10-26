@@ -1,0 +1,46 @@
+body {
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fas {
+    font-size: 25px; 
+    vertical-align: middle;
+}
+
+.microphone-icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    margin-top: -25px;
+    vertical-align: middle;
+}
+
+.notification {
+    display: none;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #28a745;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+

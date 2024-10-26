@@ -43,9 +43,18 @@ body {
 
 .icon-img,
 .fa-solid,
-.fa-regular,
 .fas {
     font-size: 35px; 
+    vertical-align: middle;
+}
+
+.fa-trash {
+    font-size: 25px; 
+    vertical-align: middle;
+}
+
+.fa-user {
+    font-size: 28px; 
     vertical-align: middle;
 }
 
@@ -121,4 +130,38 @@ body {
     height: 20px;
     border: 2px solid #6c757d; 
     cursor: pointer;
+}
+
+.notification {
+    display: none;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #dc3545;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.notification2 {
+    display: none;
+    position: fixed;
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #198754;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
 }
