@@ -32,7 +32,7 @@ This is a web application that simulates a mobile application interface. For the
 2. Click the "Toggle Device Emulation" icon or press Ctrl+Shift+M 
 3. Select a device from the dropdown menu or set custom dimensions (recommended width 390px)
 
-### Safari
+#### Safari
 1. Click Safari > Settings > Advanced and enable "Show Develop menu in menu bar"
 2. Click Develop > Enter Responsive Design Mode (or press Cmd+Shift+M)
 3. Select a device preset from the dropdown menu or set viewport size manually (recommended width 390px)
