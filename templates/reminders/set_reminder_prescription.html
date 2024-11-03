@@ -8,18 +8,17 @@
     <link rel="stylesheet" href="../../css/reminders.css">
 </head>
 <body>
-    <div class="container">
+    <div class="container mt-4">
         <div class="mb-4">
             <a href="reminders.html" class="btn btn-secondary">&larr; Back</a>
         </div>
-        <h1>Set a New Reminder</h1>
-
-        <div class="chat-message">
-            <div class="mic-icon">
-                <img src="../../images/mic.png" alt="Microphone">
+        <div class="d-flex align-items-center justify-content-center mb-4">
+            <img src="../../images/mic.png" alt="Microphone Icon" class="me-2" style="width: 60px; height: 60px;">
+            <div class="bg-secondary text-white rounded-pill px-4 py-2">
+                Here is a list of current prescriptions! What reminder would you like to set?
             </div>
-            Here is a list of current prescriptions!
         </div>
+        <h1>Set a New Reminder</h1>
 
         <table class="prescriptions-table">
             <thead>
@@ -52,13 +51,6 @@
                 </tr>
             </tbody>
         </table>
-
-        <div class="chat-message bottom-message">
-            <div class="mic-icon">
-                <img src="../../images/mic.png" alt="Microphone">
-            </div>
-            What reminder would you like to set?
-        </div>
     </div>
 </body>
 </html>
