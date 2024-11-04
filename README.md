@@ -20,22 +20,22 @@ This is a web application that simulates a mobile application interface. For the
 #### Google Chrome
 1. Right-click anywhere on the page and select "Inspect" or press the F12 shortcut key
 2. Click the "Toggle device toolbar" icon or press Ctrl+Shift+M 
-3. Select a mobile device from the dropdown menu (e.g. IPhone 12 Pro) or set custom dimensions (recommended width 390px)
+3. Select a mobile device from the dropdown menu (e.g. IPhone 12 Pro) or set custom dimensions (recommended width 428px)
 
 #### Firefox
 1. Right-click anywhere on the page and select "Inspect Element" or press the F12 shortcut key
 2. Click the "Toggle Responsive Design Mode" icon or press Ctrl+Shift+M 
-3. Select a device preset from the dropdown menu or set viewport size manually (recommended width 390px)
+3. Select a device preset from the dropdown menu or set viewport size manually (recommended width 428px)
 
 #### Microsoft Edge
 1. Right-click anywhere on the page and select "Inspect" or press the F12 shortcut key
 2. Click the "Toggle Device Emulation" icon or press Ctrl+Shift+M 
-3. Select a device from the dropdown menu or set custom dimensions (recommended width 390px)
+3. Select a device from the dropdown menu or set custom dimensions (recommended width 428px)
 
 #### Safari
 1. Click Safari > Settings > Advanced and enable "Show Develop menu in menu bar"
-2. Click Develop > Enter Responsive Design Mode (or press Cmd+Shift+M)
-3. Select a device preset from the dropdown menu or set viewport size manually (recommended width 390px)
+2. Click Develop > Enter Responsive Design Mode or press Cmd+Shift+M
+3. Select a device preset from the dropdown menu or set viewport size manually (recommended width 428px)
 
 ## Key Accessibility Features 
 1. **Voice-Enabled Interface**: Supports voice commands for users to easily navigate and control the application<br>
