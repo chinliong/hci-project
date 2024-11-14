@@ -2,9 +2,117 @@ body {
     background-color: #f9f9f9;
 }
 
+.navbar {
+    background-color: #4FB3A3;
+    padding: 12px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-logo {
+    width: 50px;
+    height: 50px;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-icon {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
+.notification-container {
+    position: relative;
+}
+
+.notifications-panel {
+    position: absolute;
+    top: 45px;
+    right: -10px;
+    width: 300px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.notifications-panel.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.notification-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.notifications-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.notification-item.unread {
+    background-color: #f0f7ff;
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+    margin-top: 6px;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-text {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.notification-time {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-top: 4px;
+}
+
 .container {
     max-width: 480px;
     margin: 0 auto;
+    position: relative;
 }
 
 .header-box {
@@ -53,20 +161,13 @@ body {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+    margin-bottom: 15px;
 }
 
 .custom-btn-container {
     flex-basis: calc(50% - 30px);
     display: flex;
     justify-content: center;
-}
-
-.microphone-icon {
-    width: 60px;
-    height: 60px;
-    margin-right: 10px;
-    margin-top: -25px;
-    vertical-align: middle;
 }
 
 .header-icon {
@@ -76,18 +177,43 @@ body {
     margin-bottom: 30px;
 }
 
-/* Wave container styling */
-.wave-container {
+.voice-control-footer {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
     position: relative;
-    display: none;
-    width: 80px;
-    height: 80px;
-    top: 0;
-    left: 0;
-    margin-top: -15px;
 }
 
-/* Single wave styling */
+.microphone-icon {
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.voice-control-text {
+    background-color: #a0a0a0;
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-size: 18px;
+    text-align: center;
+    color: black;
+}
+
+#wave-container {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    display: none;
+    z-index: 1;
+    left: 50%;
+    top: 88%;
+    transform: translateX(-225%);
+}
+
 .wave {
     position: absolute;
     width: 100%;
@@ -98,7 +224,6 @@ body {
     animation: waveAnimation 1.5s ease-out infinite;
 }
 
-/* Wave animation keyframes */
 @keyframes waveAnimation {
     0% {
         transform: scale(0.5);

@@ -8,12 +8,55 @@
     <link rel="stylesheet" href="../css/menu.css">
 </head>
 <body>
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../images/logo.png" alt="HealthGuide" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="profile.html"><img src="../images/profile.png" alt="Profile" class="nav-icon"></a>
+            </div>
+        </div>
+    </nav>
+
     <div class="container mt-4">
         <!-- Header Section -->
         <div class="header-icon mb-4">
-            <img src="../images/mic.png" alt="Microphone Icon" class="microphone-icon" onclick="startAnimation()">
             <div class="header-box" id="header-text">What can I do for you today?</div>
-            <div class="wave-container" id="wave-container"></div>
         </div>        
 
         <!-- Buttons Section -->
@@ -56,6 +99,15 @@
                 </a>
             </div>
         </div>
+
+        <div class="voice-control-footer">
+            <img src="../images/mic.png" alt="Microphone Icon" class="microphone-icon" onclick="startAnimation()">
+            <div id="voice-control-text" class="voice-control-text">Tap mic for voice commands</div>
+        </div>
+
+        <div id="wave-container">
+            <!-- Waves will be added by JavaScript -->
+        </div>
     </div>
 
     <script>
@@ -68,7 +120,8 @@
                 manageMedications: "Manage Medications",
                 manageCaregivers: "Manage Caregivers",
                 billsPayments: "Bills & Payments",
-                manageMedicationReminders: "Manage Medication Reminders"
+                manageMedicationReminders: "Manage Medication Reminders",
+                voicecontrolText: "Tap mic for voice commands"
             },
             zh: {
                 headerText: "今天我能为您做些什么？",
@@ -77,7 +130,8 @@
                 manageMedications: "管理药物",
                 manageCaregivers: "管理护理人员",
                 billsPayments: "账单和支付",
-                manageMedicationReminders: "管理提醒药物"
+                manageMedicationReminders: "管理提醒药物",
+                voicecontrolText: "点击麦克风接收语音指令"
             },
             ms: {
                 headerText: "Apa yang boleh saya bantu hari ini?",
@@ -86,7 +140,8 @@
                 manageMedications: "Urus Ubat-Ubatan",
                 manageCaregivers: "Uruskan Pengasuh",
                 billsPayments: "Bil & Pembayaran",
-                manageMedicationReminders: "Urus Peringatan Ubat"
+                manageMedicationReminders: "Urus Peringatan Ubat",
+                voicecontrolText: "Ketuk mikrofon untuk arahan suara"
             },
             ta: {
                 headerText: "இன்று நான் உங்களுக்கு என்ன செய்ய முடியும்?",
@@ -95,7 +150,8 @@
                 manageMedications: "மருந்துகளை நிர்வகிக்கவும்",
                 manageCaregivers: "பராமரிப்பாளரை நிர்வகிக்கவும்",
                 billsPayments: "கட்டணங்கள் & பில்கள்",
-                manageMedicationReminders: "மருந்து நினைவூட்டல்களை நிர்வகிக்கவும்"
+                manageMedicationReminders: "மருந்து நினைவூட்டல்களை நிர்வகிக்கவும்",
+                voicecontrolText: "குரல் கட்டளைகளுக்கான மைக் ஐகானை தட்டவும்"
             },
             hi: {
                 headerText: "आज मैं आपके लिए क्या कर सकता हूँ?",
@@ -104,7 +160,8 @@
                 manageMedications: "दवाओं का प्रबंधन करें",
                 manageCaregivers: "देखभालकर्ता को प्रबंधित करें",
                 billsPayments: "बिल और भुगतान",
-                manageMedicationReminders: "दवा अनुस्मारक प्रबंधित करें"
+                manageMedicationReminders: "दवा अनुस्मारक प्रबंधित करें",
+                voicecontrolText: "ध्वनि कमांड के लिए माइक पर टैप करें"
             }
         };
 
@@ -120,6 +177,7 @@
             document.getElementById('manage-caregivers-text').textContent = text.manageCaregivers;
             document.getElementById('bills-payments-text').textContent = text.billsPayments;
             document.getElementById('manage-reminders-text').textContent = text.manageMedicationReminders;
+            document.getElementById('voice-control-text').textContent = text.voicecontrolText;
         }
 
         // Call the function on page load
@@ -128,23 +186,45 @@
         // Wave animation function
         function startAnimation() {
             const waveContainer = document.getElementById('wave-container');
-            waveContainer.innerHTML = ''; // Clear any existing waves
-
-            // Show the container
             waveContainer.style.display = 'block';
-
-            // Create and add multiple waves for the effect
+            
+            // Clear existing waves
+            waveContainer.innerHTML = '';
+            
+            // Add three waves
             for (let i = 0; i < 3; i++) {
                 const wave = document.createElement('div');
-                wave.classList.add('wave');
+                wave.className = 'wave';
                 wave.style.animationDelay = `${i * 0.5}s`;
                 waveContainer.appendChild(wave);
             }
 
-            // Stop the animation after a few seconds
+            // Stop animation after 3 seconds
             setTimeout(() => {
                 waveContainer.style.display = 'none';
             }, 3000);
+        }
+
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
+            
+            // Close panel when clicking outside
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
         }
     </script>
 
