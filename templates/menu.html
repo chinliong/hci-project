@@ -11,9 +11,10 @@
     <div class="container mt-4">
         <!-- Header Section -->
         <div class="header-icon mb-4">
-            <img src="../images/mic.png" alt="Microphone Icon" class="microphone-icon">
+            <img src="../images/mic.png" alt="Microphone Icon" class="microphone-icon" onclick="startAnimation()">
             <div class="header-box" id="header-text">What can I do for you today?</div>
-        </div>
+            <div class="wave-container" id="wave-container"></div>
+        </div>        
 
         <!-- Buttons Section -->
         <div class="row">
@@ -123,6 +124,28 @@
 
         // Call the function on page load
         updateLanguage();
+
+        // Wave animation function
+        function startAnimation() {
+            const waveContainer = document.getElementById('wave-container');
+            waveContainer.innerHTML = ''; // Clear any existing waves
+
+            // Show the container
+            waveContainer.style.display = 'block';
+
+            // Create and add multiple waves for the effect
+            for (let i = 0; i < 3; i++) {
+                const wave = document.createElement('div');
+                wave.classList.add('wave');
+                wave.style.animationDelay = `${i * 0.5}s`;
+                waveContainer.appendChild(wave);
+            }
+
+            // Stop the animation after a few seconds
+            setTimeout(() => {
+                waveContainer.style.display = 'none';
+            }, 3000);
+        }
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
