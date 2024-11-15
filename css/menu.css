@@ -109,52 +109,72 @@ body {
     margin-top: 4px;
 }
 
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-text {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.welcome-subtitle {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
 .container {
     max-width: 480px;
     margin: 0 auto;
     position: relative;
 }
 
-.header-box {
-    background-color: #a0a0a0;
-    border-radius: 25px;
-    padding: 10px 20px;
-    font-size: 18px;
-    text-align: center;
-    margin-bottom: 30px;
+.quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 10px;
 }
 
-.custom-btn {
+.quick-link-card {
+    background: beige;
+    border-radius: 12px;
+    padding: 15px 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    border: 2px solid black;
-    border-radius: 15px;
-    padding: 20px;
-    height: 160px;
-    width: 160px;
-    margin: 15px;
-    text-align: center;
-    background-color: white;
-    color: inherit;             
-    text-decoration: none;      /
+    justify-content: center;
+    min-height: 100px;
 }
 
-.custom-btn a:link,
-.custom-btn a:visited,
-.custom-btn a:hover,
-.custom-btn a:active {
-    color: inherit;             /* Keeps text color consistent */
-    text-decoration: none;      /* Keeps underline removed */
+.quick-link-card:active {
+    transform: scale(0.98);
 }
 
-.icon-img {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 10px;
-    margin-top: 15px;
-    margin-left: 5px;
+.quick-link-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 8px;
+}
+
+.quick-link-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #333;
+}
+
+/* Add this for hover effect */
+.quick-link-card:hover {
+    background-color: #f8f9fa;
 }
 
 .row {
@@ -164,45 +184,6 @@ body {
     margin-bottom: 15px;
 }
 
-.custom-btn-container {
-    flex-basis: calc(50% - 30px);
-    display: flex;
-    justify-content: center;
-}
-
-.header-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 30px;
-}
-
-.voice-control-footer {
-    padding: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    position: relative;
-}
-
-.microphone-icon {
-    width: 75px;
-    height: 75px;
-    cursor: pointer;
-    position: relative;
-    z-index: 2;
-}
-
-.voice-control-text {
-    background-color: #a0a0a0;
-    border-radius: 25px;
-    padding: 10px 20px;
-    font-size: 18px;
-    text-align: center;
-    color: black;
-}
-
 #wave-container {
     position: absolute;
     width: 80px;
@@ -210,8 +191,8 @@ body {
     display: none;
     z-index: 1;
     left: 50%;
-    top: 88%;
-    transform: translateX(-225%);
+    top: 80%;
+    transform: translateX(130%);
 }
 
 .wave {
@@ -233,4 +214,51 @@ body {
         transform: scale(2.5);
         opacity: 0;
     }
+}
+
+.feature-banner {
+    background: linear-gradient(135deg, #4FB3A3 0%, #45a192 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0 30px 0;
+    color: white;
+}
+
+.banner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner-text {
+    flex: 1;
+}
+
+.new-tag {
+    background-color: #FF6B6B;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.banner-text h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.banner-text p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.banner-icon {
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+    filter: brightness(0) invert(1); 
 }
