@@ -1,167 +1,546 @@
-body {
-    background-color: #ffffff;
-    font-family: Arial, sans-serif;
-    color: #333;
-}
-
-.container {
+/* Main Layout */
+.content-container {
     max-width: 500px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5;
 }
 
-.header-box {
-    background-color: #a0a0a0;
-    border-radius: 25px;
-    padding: 10px 20px;
-    font-size: 18px;
+/* Header Section */
+.header-text {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
-.custom-btn {
-    width: 80%;
-    border: 2px solid #000;
+.header-text h1 {
+    margin: 0 0 10px 0;
+    font-size: 30px;
+    color: #333;
+}
+
+.header-subtitle {
+    margin: 0;
+    color: #666;
+    font-size: 20px;
+}
+
+/* Caregiver Grid */
+.caregiver-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.caregiver-card {
+    background: white;
     border-radius: 15px;
-    background-color: #fff;
-    font-size: 18px;
-    font-weight: bold;
-    text-align: left;
-    padding: 15px 20px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px; 
+    gap: 20px;
 }
 
-.custom-btn:hover {
-    background-color: #f0f0f0;
+.caregiver-photo-container {
+    flex-shrink: 0;
 }
 
-.icon-img,
-.fa-solid,
-.fas {
-    font-size: 35px; 
-    vertical-align: middle;
-}
-
-.fa-trash {
-    font-size: 25px; 
-    vertical-align: middle;
-}
-
-.fa-user {
-    font-size: 28px; 
-    vertical-align: middle;
-}
-
-.microphone-icon {
-    width: 60px;
-    height: 60px;
-    margin-right: 10px;
-    margin-top: -25px;
-    vertical-align: middle;
-}
-
-.header-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 30px;
-}
-
-.form-control {
-    background-color: #fff;
-    border: none;
-    border-radius: 5px;
-    padding: 8px;
-    margin-bottom: 10px;
-}
-
-.image-upload-label {
-    cursor: pointer;
-    display: inline-block;
-    color: #6c757d; 
-}
-
-.upload-placeholder {
-    font-size: 14px;
-    color: #454e56;
-    margin-top: 5px;
-}
-
-.details-box {
-    background-color: #3e3e3e;
-    border-radius: 10px;
-    width: 100%;
-    color: #fff;
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-.icon-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.caregiver-form {
-    border: 2px solid #6c757d; 
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 15px;
-    background-color: #f8f9fa; 
-}
-
-.delete-pic {
-    width: 105px;
-    height: 105px;
+.caregiver-photo {
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     object-fit: cover;
 }
 
-.form-check-input {
-    width: 20px;
-    height: 20px;
-    border: 2px solid #6c757d; 
-    cursor: pointer;
+.caregiver-info {
+    flex: 1;
 }
 
-.notification {
-    display: none;
-    position: fixed;
-    top: 20%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+.caregiver-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.caregiver-relation {
+    color: #666;
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+/* Contact Buttons */
+.caregiver-contact {
+    display: flex;
+    gap: 10px;
+}
+
+.contact-button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.call-button {
+    background-color: #4FB3A3;
+}
+
+.message-button {
+    background-color: #4267B2;
+}
+
+/* Action Buttons */
+.action-buttons {
+    margin-top: 20px;
+}
+
+.action-button-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.action-button {
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background-color: #4FB3A3;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+}
+
+.action-buttons .action-button {
+    font-size: 18px;
+}
+
+.emergency-button {
+    background-color: #dc3545;
+    width: 100%;
+}
+
+/* Hover States */
+.contact-button:hover {
+    opacity: 0.9;
+}
+
+.action-button:hover {
+    opacity: 0.9;
+}
+
+/* Delete Caregiver */
+.delete-caregiver-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.caregiver-delete-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.delete-button {
+    padding: 8px 20px;
     background-color: #dc3545;
     color: white;
-    padding: 20px 30px;
+    border: none;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    font-size: 18px;
-    font-weight: bold;
-    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-.notification2 {
+.delete-button:hover {
+    background-color: #bb2d3b;
+}
+
+.delete-success-message {
     display: none;
     position: fixed;
-    top: 20%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background-color: #198754;
     color: white;
     padding: 20px 30px;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Add Caregiver */
+.add-caregiver-form {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.photo-upload-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.photo-preview {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    border: 3px dashed #4FB3A3;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.upload-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+}
+
+.photo-preview:hover .upload-overlay {
+    opacity: 1;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 24px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #4FB3A3;
+}
+
+.input-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 16px;
+    color: #6c757d;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #4FB3A3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.submit-button:hover {
+    background-color: #45a192;
+}
+
+.success-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #198754;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Emergency Notification Styles */
+.emergency-container {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.emergency-header {
     text-align: center;
+    margin-bottom: 30px;
+}
+
+.emergency-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    display: block;
+}
+
+.emergency-title {
+    color: #dc3545;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.emergency-subtitle {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+}
+
+.emergency-form {
+    margin-top: 20px;
+}
+
+.emergency-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    resize: vertical;
+}
+
+.emergency-input:focus {
+    outline: none;
+    border-color: #dc3545;
+}
+
+.voice-input-container {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.mic-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #dc3545;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.mic-button:hover {
+    background-color: #bb2d3b;
+}
+
+.mic-icon {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1);
+}
+
+.voice-status {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+}
+
+.alert-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.alert-button:hover {
+    background-color: #bb2d3b;
+}
+
+.alert-icon {
+    width: 24px;
+    height: 24px;
+}
+
+#wave-container {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    display: none;
+    z-index: 1;
+    left: 16.5%;
+    top: 40%;
+    transform: translateX(130%);
+}
+
+.wave {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #bb2d3b;
+    border-radius: 50%;
+    opacity: 1;
+    animation: waveAnimation 1.5s ease-out infinite;
+}
+
+@keyframes waveAnimation {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+.emergency-contacts {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.contacts-title {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 10px;
+}
+
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact-chip {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.contact-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .caregiver-card {
+        padding: 15px;
+    }
+
+    .caregiver-photo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .action-button {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .caregiver-delete-card {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .delete-button {
+        padding: 6px 16px;
+        font-size: 14px;
+    }
+
+    .add-caregiver-form {
+        padding: 20px;
+    }
+
+    .photo-preview {
+        width: 120px;
+        height: 120px;
+    }
+
+    .form-input {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .submit-button {
+        padding: 12px;
+        font-size: 16px;
+    }
 }

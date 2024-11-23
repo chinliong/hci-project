@@ -5,72 +5,151 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Caregiver</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../css/caregivers.css">
+    <link rel="stylesheet" href="../../css/global.css">
 
 </head>
 <body>
-    <div class="container mt-4">
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="profile.html"><img src="../../images/profile.png" alt="Profile" class="nav-icon"></a>
+            </div>
+        </div>
+    </nav>
+    <div class="content-container">
         <div class="mb-4">
-            <a href="manage_caregivers.html" class="btn btn-secondary">&larr; Back</a>
+            <a href="caregivers.html" class="back-button">← Back to Caregivers</a>
+        </div>
+        <div class="header-text">
+            <h1>Delete Caregiver</h1>
+            <p class="header-subtitle">Select a caregiver to delete</p>
         </div>
 
-        <div class="d-flex align-items-center justify-content-center mb-4">
-            <img src="../../images/mic.png" alt="Microphone Icon" class="me-2" style="width: 60px; height: 60px;">
-            <div class="bg-secondary text-white rounded-pill px-4 py-2">
-                Who would you like to delete?
+        <div class="delete-caregiver-list" id="caregiverList">
+            <div class="caregiver-delete-card" id="caregiver1">
+                <div class="caregiver-photo-container">
+                    <img src="../../images/ethanhunt.jpg" alt="Ethan Hunt" class="caregiver-photo">
+                </div>
+                <div class="caregiver-info">
+                    <h3>Ethan Hunt</h3>
+                    <p class="caregiver-relation">Father</p>
+                </div>
+                <button onclick="confirmDelete('caregiver1', 'Ethan Hunt')" class="delete-button">
+                    Delete
+                </button>
+            </div>
+
+            <div class="caregiver-delete-card" id="caregiver2">
+                <div class="caregiver-photo-container">
+                    <img src="../../images/jamesbond.jpg" alt="James Bond" class="caregiver-photo">
+                </div>
+                <div class="caregiver-info">
+                    <h3>James Bond</h3>
+                    <p class="caregiver-relation">Son</p>
+                </div>
+                <button onclick="confirmDelete('caregiver2', 'James Bond')" class="delete-button">
+                    Delete
+                </button>
+            </div>
+
+            <div class="caregiver-delete-card" id="caregiver3">
+                <div class="caregiver-photo-container">
+                    <img src="../../images/johnwick.jpg" alt="John Wick" class="caregiver-photo">
+                </div>
+                <div class="caregiver-info">
+                    <h3>John Wick</h3>
+                    <p class="caregiver-relation">Grandson</p>
+                </div>
+                <button onclick="confirmDelete('caregiver3', 'John Wick')" class="delete-button">
+                    Delete
+                </button>
             </div>
         </div>
-
-        <div class="mb-4">
-            <div class="caregiver-form d-flex align-items-center justify-content-between border rounded p-3 mb-3">
-                <div class="d-flex align-items-center">
-                    <img src="../../images/ethanhunt.jpg" alt="Caregiver picture" class="delete-pic me-3">
-                    <div>
-                        <p class="mb-1"><strong>Name:</strong> Ethan Hunt</p>
-                        <p class="mb-1"><strong>Relationship:</strong> Father</p>
-                    </div>
-                </div>
-                <i class="fas fa-trash fa-2x text-danger delete-icon" onclick="confirmDeleteCaregiver(this)"></i>
-            </div>
-            
-            <div class="caregiver-form d-flex align-items-center justify-content-between border rounded p-3 mb-3">
-                <div class="d-flex align-items-center">
-                    <img src="../../images/johnwick.jpg" alt="Caregiver picture" class="delete-pic me-3">
-                    <div>
-                        <p class="mb-1"><strong>Name:</strong> John Wick</p>
-                        <p class="mb-1"><strong>Relationship:</strong> Son</p>
-                    </div>
-                </div>
-                <i class="fas fa-trash fa-2x text-danger delete-icon" onclick="confirmDeleteCaregiver(this)"></i>
-            </div>
-
-            <div class="caregiver-form d-flex align-items-center justify-content-between border rounded p-3 mb-3">
-                <div class="d-flex align-items-center">
-                    <img src="../../images/jamesbond.jpg" alt="Caregiver picture" class="delete-pic me-3">
-                    <div>
-                        <p class="mb-1"><strong>Name:</strong> James Bond</p>
-                        <p class="mb-1"><strong>Relationship:</strong> Grandfather</p>
-                    </div>
-                </div>
-                <i class="fas fa-trash fa-2x text-danger delete-icon" onclick="confirmDeleteCaregiver(this)"></i>
-            </div>
-        </div>
-
-        <div id="notification" class="notification">Caregiver Deleted Successfully!</div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="deleteSuccessMessage" class="delete-success-message">
+        Caregiver deleted successfully
+    </div>
+
     <script>
-        function confirmDeleteCaregiver(element) {
-            if (confirm("Are you sure you want to delete this caregiver?")) {
-                element.closest('.caregiver-form').remove();
-                const notification = document.getElementById('notification');
-                notification.style.display = 'block';
-                setTimeout(() => {
-                    notification.style.display = 'none';
-                }, 2000);
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
+            
+            // Close panel when clicking outside
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
             }
+        }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function confirmDelete(caregiverId, caregiverName) {
+            if (confirm(`Are you sure you want to delete ${caregiverName} from your caregivers list?`)) {
+                // Remove the caregiver card
+                const caregiverElement = document.getElementById(caregiverId);
+                caregiverElement.style.opacity = '0';
+                setTimeout(() => {
+                    caregiverElement.remove();
+                    showDeleteSuccess();
+                }, 300);
+            }
+        }
+
+        function showDeleteSuccess() {
+            const successMessage = document.getElementById('deleteSuccessMessage');
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 2000);
         }
     </script>
 </body>

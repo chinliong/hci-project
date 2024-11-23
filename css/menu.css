@@ -18,8 +18,8 @@
 .quick-links-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding: 10px;
+    gap: 12px; 
+    padding: 5px;
 }
 
 .quick-link-card {
@@ -72,8 +72,8 @@
     height: 80px;
     display: none;
     z-index: 1;
-    left: 50%;
-    top: 80%;
+    left: 49%;
+    top: 75%;
     transform: translateX(130%);
 }
 
@@ -143,4 +143,19 @@
     height: 75px;
     cursor: pointer;
     filter: brightness(0) invert(1); 
+}
+
+@media (max-width: 400px) {
+    .quick-links-grid {
+        gap: 8px; 
+        padding: 0; 
+    }
+
+    .quick-link-card {
+        padding: 10px 5px; 
+    }
+
+    .quick-link-card p {
+        font-size: 16px; 
+    }
 }

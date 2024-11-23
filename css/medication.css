@@ -209,8 +209,8 @@
 
 .med-notification {
     display: none; /* Initially hidden */
-    background-color: #e8f5e9; /* Light green */
-    color: #2e7d32; /* Dark green text */
+    background-color: #e8f5e9; 
+    color: #2e7d32; 
     padding: 12px 16px;
     border-radius: 8px;
     text-align: center;
@@ -234,14 +234,12 @@
     }
 }
 
-/* Accessibility Improvements */
 .action-btn:focus,
 .add-medication-btn:focus {
     outline: 2px solid #4FB3A3;
     outline-offset: 2px;
 }
 
-/* Animation for New Items */
 @keyframes fadeIn {
     from {
         opacity: 0;

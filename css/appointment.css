@@ -21,7 +21,7 @@ body {
 
 .appointments-header h1 {
     color: #333;
-    font-size: 24px;
+    font-size: 30px;
     margin-bottom: 20px;
 }
 
@@ -264,7 +264,6 @@ body {
         right: 4px;
     }
 
-    /* Improve touch targets */
     .month-nav {
         width: 32px;
         height: 32px;
