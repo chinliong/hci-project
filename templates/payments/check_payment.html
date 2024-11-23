@@ -8,69 +8,140 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../../css/payments.css">
+    <link rel="stylesheet" href="../../css/global.css">
 </head>
 
 <body>
-    <div class="container mt-4">
-        <div class="mb-4">
-            <a href="payments.html" class="btn btn-secondary">&larr; Back</a>
-        </div>
-        <div class="d-flex align-items-center justify-content-center mb-4">
-            <img src="../../images/mic.png" alt="Microphone Icon" class="me-2" style="width: 60px; height: 60px;">
-            <div class="bg-secondary text-white rounded-pill px-4 py-2">
-                Do you want to pay for this bill?
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="profile.html"><img src="../../images/profile.png" alt="Profile" class="nav-icon"></a>
             </div>
         </div>
-
-        <div class="d-flex flex-column align-items-start mb-4">
-            <strong>Institute of Mental Health</strong>
-            <p class="mb-1">10 Buangkok View Buangkok Green Medical Park Singapore 539747</p>
-            <strong>Receipt ID: </strong>2024-001234
-            <strong>Date of Visit: </strong>5 February 2024
-            <div style="height: 1rem;"></div>
-            <strong>Cost Breakdown</strong>
-
-            <table>
-                <tr>
-                    <th></th>
-                    <th style="text-align: right;"></th>
-                </tr>
-                <tr>
-                    <td>Consultation Fee</td>
-                    <td style="text-align: right;">$20.00</td>
-                </tr>
-                <tr>
-                    <td>Brain Scan</td>
-                    <td style="text-align: right;">$50.00</td>
-                </tr>
-                <tr>
-                    <td>Blood Pressure Test</td>
-                    <td style="text-align: right;">$18.00</td>
-                </tr>
-                <tr>
-                    <td>Medications</td>
-                    <td style="text-align: right;">$42.85</td>
-                </tr>
-                <tr>
-                    <td>(Paracetamol 500mg)</td>
-                    <td style="text-align: right;"></td>
-                </tr>
-                <tr>
-                    <td>(Fluoxetine 20mg)</td>
-                    <td style="text-align: right;"></td>
-                </tr>
-                <tr>
-                    <td><strong>Total</strong></td>
-                    <td style="text-align: right;">$130.85</td>
-                </tr>
-            </table>
+    </nav>
+    <div class="content-container">
+        <div class="mb-4">
+            <a href="payments.html" class="back-button">← Back to Payments</a>
         </div>
 
-        <div class="mb-4 d-flex justify-content-center">
-            <a href="confirm_payment.html" class="btn btn-success">Proceed with Payment</a>
+        <div class="header-text">
+            <h1>Check Payment</h1>
         </div>
 
+        <div class="bill-detail-card">
+            <div class="hospital-info">
+                <h2>Institute of Mental Health</h2>
+                <p>10 Buangkok View Buangkok Green Medical Park Singapore 539747</p>
+            </div>
+
+            <div class="receipt-info">
+                <div class="receipt-row">
+                    <span class="receipt-label">Receipt ID:</span>
+                    <span class="receipt-value">2024-001234</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Date of Visit:</span>
+                    <span class="receipt-value">5 February 2024</span>
+                </div>
+            </div>
+
+            <div class="cost-breakdown">
+                <h3>Cost Breakdown</h3>
+                <div class="cost-table">
+                    <div class="cost-row">
+                        <span class="cost-item">Consultation Fee</span>
+                        <span class="cost-value">$20.00</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-item">Brain Scan</span>
+                        <span class="cost-value">$50.00</span>
+                    </div>
+                    <div class="cost-row">
+                        <span class="cost-item">Blood Pressure Test</span>
+                        <span class="cost-value">$18.00</span>
+                    </div>
+                    <div class="cost-row medication">
+                        <span class="cost-item">
+                            Medications
+                            <div class="medication-details">
+                                <span>(Paracetamol 500mg)</span>
+                                <span>(Fluoxetine 20mg)</span>
+                            </div>
+                        </span>
+                        <span class="cost-value">$42.85</span>
+                    </div>
+                    <div class="cost-row total">
+                        <span class="cost-item">Total</span>
+                        <span class="cost-value">$130.85</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-action">
+                <a href="confirm_payment.html" class="proceed-payment-btn">Proceed with Payment</a>
+            </div>
+        </div>
     </div>
+    <script>
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
+            
+            // Close panel when clicking outside
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+    </script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
