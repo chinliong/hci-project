@@ -4,98 +4,167 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reminders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../css/reminders.css">
+    <link rel="stylesheet" href="../../css/global.css">
 </head>
 <body>
-    <div class="container">
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="profile.html"><img src="../../images/profile.png" alt="Profile" class="nav-icon"></a>
+            </div>
+        </div>
+    </nav>
+    <div class="content-container">
         <div class="mb-4">
-            <a href="../menu.html" class="btn btn-secondary">&larr; Back to Menu</a>
+            <a href="../menu.html" class="back-button">← Back to Menu</a>
         </div>
 
-        <div class="d-flex align-items-center justify-content-center mb-4">
-            <img src="../../images/mic.png" alt="Microphone Icon" class="me-2" style="width: 60px; height: 60px;">
-            <div class="bg-secondary text-white rounded-pill px-4 py-2">
-                This are your current reminders!
+        <div class="header-text">
+            <h1>Reminders</h1>
+            <p class="header-subtitle">These are your current reminders</p>
+        </div>
+
+        <div class="reminders-container">
+            <div class="reminder-card">
+                <div class="medication-info">
+                    <h3>Ibuprofen</h3>
+                    <p class="dosage">2 tablets</p>
+                    <div class="time-slots">
+                        <span class="time-badge">9:00 AM</span>
+                        <span class="time-badge">9:00 PM</span>
+                    </div>
+                </div>
+                <div class="reminder-actions">
+                    <button class="action-btn edit-btn">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn delete-btn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="reminder-card">
+                <div class="medication-info">
+                    <h3>Paracetamol</h3>
+                    <p class="dosage">3 tablets</p>
+                    <div class="time-slots">
+                        <span class="time-badge">9:00 AM</span>
+                        <span class="time-badge">12:00 PM</span>
+                        <span class="time-badge">6:30 PM</span>
+                    </div>
+                </div>
+                <div class="reminder-actions">
+                    <button class="action-btn edit-btn">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="action-btn delete-btn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <h1>Reminders</h1>
-
-        <table class="reminders-table">
-            <thead>
-                <tr>
-                    <th>Medication</th>
-                    <th>Dosage</th>
-                    <th>Time</th>
-                </tr>
-            </thead>
-            <tbody id="reminderTableBody">
-                <tr>
-                    <td>Fluoxetine</td>
-                    <td>1 tablet</td>
-                    <td>9:00AM<br>9:00PM</td>
-                </tr>
-                <tr>
-                    <td>Sertraline</td>
-                    <td>1 tablet</td>
-                    <td>9:00AM</td>
-                </tr>
-                <tr>
-                    <td>Venlafaxine</td>
-                    <td>1 tablet</td>
-                    <td>9:00AM<br>12:00PM<br>6:30PM</td>
-                </tr>
-                <tr>
-                    <td>Amoxicillin</td>
-                    <td>10ml</td>
-                    <td>9:00AM<br>12:00PM<br>6:30PM</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="mb-4 d-flex justify-content-center">
-            <a href="set_reminder_prescription.html" class="btn btn-primary">Add New Medication</a>
+        <div class="add-reminder-container">
+            <a href="set_reminder_prescription.html" class="add-reminder-btn">
+                Set New Reminder
+            </a>
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            
-            if (urlParams.get('action') === 'add') {
-                const med = urlParams.get('med');
-                const time1 = formatTime(urlParams.get('time1'));
-                const time2 = urlParams.get('time2') ? formatTime(urlParams.get('time2')) : null;
-                
-                const tbody = document.querySelector('#reminderTableBody');
-                const newRow = document.createElement('tr');
-                
-                let timeCell = time1;
-                if (time2) {
-                    timeCell = time1 + '<br>' + time2;
-                }
-                
-                newRow.innerHTML = `
-                    <td>${med}</td>
-                    <td>1 tablet</td>
-                    <td>${timeCell}</td>
-                `;
-                
-                tbody.appendChild(newRow);
-            }
-        });
+    <!-- Add success message div after content-container -->
+    <div id="deleteSuccessMessage" class="delete-success-message">
+        Reminder deleted successfully
+    </div>
 
-        function formatTime(time) {
-            if (!time) return '';
+    <script>
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
             
-            const [hours, minutes] = time.split(':');
-            const hour = parseInt(hours);
-            const suffix = hour >= 12 ? 'PM' : 'AM';
-            const displayHour = hour % 12 || 12;
-            
-            return `${displayHour}:${minutes}${suffix}`;
+            // Close panel when clicking outside
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
         }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function deleteReminder(element) {
+            const reminderCard = element.closest('.reminder-card');
+            const medicationName = reminderCard.querySelector('h3').textContent;
+
+            if (confirm(`Are you sure you want to delete ${medicationName} reminder?`)) {
+                reminderCard.style.opacity = '0';
+                setTimeout(() => {
+                    reminderCard.remove();
+                    showDeleteSuccess();
+                }, 300);
+            }
+        }
+
+        function showDeleteSuccess() {
+            const successMessage = document.getElementById('deleteSuccessMessage');
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 2000);
+        }
+
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.onclick = function() {
+                deleteReminder(this);
+            };
+        });
     </script>
 </body>
 </html>

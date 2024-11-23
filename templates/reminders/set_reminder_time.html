@@ -6,87 +6,171 @@
     <title>Set a New Reminder</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../css/reminders.css">
+    <link rel="stylesheet" href="../../css/global.css">
 </head>
 <body>
-    <div class="container mt-4">
-        <div class="mb-4">
-            <a href="set_reminder_prescription.html" class="btn btn-secondary">&larr; Back</a>
-        </div>
-        <div class="d-flex align-items-center justify-content-center mb-4">
-            <img src="../../images/mic.png" alt="Microphone Icon" class="me-2" style="width: 60px; height: 60px;">
-            <div class="bg-secondary text-white rounded-pill px-4 py-2">
-                At what time should I remind you?
-            </div>
-        </div>
-        <h1>Set a New Reminder</h1>
-
-        <div class="time-selector">
-            <div class="suggested-times">
-                <h2>Select Times</h2>
-                <div class="time-input-container" id="time1">
-                    <input type="time" class="time-input" required onchange="validateTimes()">
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="time-input-container" id="time2" style="display: none;">
-                    <input type="time" class="time-input" required onchange="validateTimes()">
-                </div>
+                <a href="profile.html"><img src="../../images/profile.png" alt="Profile" class="nav-icon"></a>
             </div>
-
-            <div class="validation-message" style="display: none;">
-                Please fill in all time slots before confirming
-            </div>
-
-            <a href="javascript:void(0)" class="confirm-btn" id="confirmBtn" onclick="validateAndSubmit()">Confirm</a>
         </div>
-    </div>
+        <div class="content-container">
+            <div class="mb-4">
+                <a href="set_reminder_prescription.html" class="back-button">← Back</a>
+            </div>
+
+            <div class="header-text">
+            <h1>Set Reminder Time</h1>
+            </div>
+    
+            <div class="time-setup-card">
+                <div class="medication-preview">
+                    <div class="medication-info">
+                        <h2>Amoxicillin</h2>
+                        <p class="frequency">Once daily</p>
+                    </div>
+                </div>
+    
+                <div class="time-selector">
+                    <h3>Select Time</h3>
+                    
+                    <div class="suggested-times">
+                        <div class="time-options">
+                            <button class="time-option-btn" onclick="selectTime('08:00')">Morning (8:00 AM)</button>
+                            <button class="time-option-btn" onclick="selectTime('13:00')">Afternoon (1:00 PM)</button>
+                            <button class="time-option-btn" onclick="selectTime('20:00')">Evening (8:00 PM)</button>
+                        </div>
+                        
+                        <div class="time-input-container">
+                            <label for="customTime">Or set custom time:</label>
+                            <input type="time" id="customTime" class="time-input">
+                        </div>
+                    </div>
+    
+                    <div class="selected-time-preview" id="selectedTimePreview">
+                        <!-- Selected time will be displayed here -->
+                    </div>
+    
+                    <div class="validation-message" style="display: none;">
+                        Please select a time for your reminder
+                    </div>
+                </div>
+    
+                <button id="confirmBtn" class="confirm-btn" onclick="validateAndSubmit()">
+                    Set Reminder
+                </button>
+            </div>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            Reminder set successfully
+        </div>
 
     <script>
-        function validateTimes() {
-            const time1 = document.querySelector('#time1 input').value;
-            const time2Input = document.querySelector('#time2 input');
-            const confirmBtn = document.getElementById('confirmBtn');
-            const validationMsg = document.querySelector('.validation-message');
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
             
-            const urlParams = new URLSearchParams(window.location.search);
-            const frequency = urlParams.get('frequency');
-            
-            let isValid = false;
-            
-            if (frequency === 'twice') {
-                isValid = time1 && time2Input.value;
-                time2Input.parentElement.style.display = 'block';
+            // Close panel when clicking outside
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
             } else {
-                isValid = time1;
-                time2Input.parentElement.style.display = 'none';
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
             }
-            
-            validationMsg.style.display = isValid ? 'none' : 'block';
-            confirmBtn.style.opacity = isValid ? '1' : '0.5';
-            confirmBtn.style.cursor = isValid ? 'pointer' : 'not-allowed';
-            
-            return isValid;
         }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        
+        function selectTime(time) {
+            document.getElementById('customTime').value = time;
+            updateTimePreview(time);
+        }
+
+        function updateTimePreview(time) {
+            const preview = document.getElementById('selectedTimePreview');
+            const timeDisplay = new Date(`2024-01-01T${time}`).toLocaleTimeString([], { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            preview.innerHTML = `
+                <div class="selected-time">
+                    <span class="time-label">Reminder set for:</span>
+                    <span class="time-value">${timeDisplay}</span>
+                </div>
+            `;
+            preview.style.display = 'block';
+        }
+
+        document.getElementById('customTime').addEventListener('change', (e) => {
+            updateTimePreview(e.target.value);
+        });
 
         function validateAndSubmit() {
-            if (validateTimes()) {
-                const urlParams = new URLSearchParams(window.location.search);
-                const medication = urlParams.get('med');
-                const frequency = urlParams.get('frequency');
-                
-                const time1 = document.querySelector('#time1 input').value;
-                const time2Input = document.querySelector('#time2 input');
-                
-                let redirectURL = `reminders.html?action=add&med=${medication}&time1=${time1}`;
-                if (frequency === 'twice' && time2Input.value) {
-                    redirectURL += `&time2=${time2Input.value}`;
-                }
-                
-                alert("Reminder added successfully!");
-                window.location.href = redirectURL;;
+            const timeInput = document.getElementById('customTime').value;
+            const validationMessage = document.querySelector('.validation-message');
+            
+            if (!timeInput) {
+                validationMessage.style.display = 'block';
+                return;
             }
+            
+            // Show success message before redirecting
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Redirect back to Reminders after 1 second
+            setTimeout(() => {
+                window.location.href = 'reminders.html';
+            }, 1000);
         }
 
-        document.addEventListener('DOMContentLoaded', validateTimes);
     </script>
 </body>
 </html>

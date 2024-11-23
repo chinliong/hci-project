@@ -42,7 +42,24 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 2
+    0px;
+}
+
+.delete-success-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #198754;
+    color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
 }
 
 .medication-card {
@@ -51,6 +68,7 @@
     padding: 20px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     border-left: 4px solid #4FB3A3;
+    transition: opacity 0.3s ease;
 }
 
 .medication-header {
@@ -84,7 +102,8 @@
 .action-btn {
     background: none;
     border: none;
-    padding: 8px;
+    padding: 10px;
+    font-size: 20px;
     cursor: pointer;
     border-radius: 6px;
     transition: background-color 0.2s;
