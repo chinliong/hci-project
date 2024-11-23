@@ -3,67 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Medication</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../css/global.css">
     <link rel="stylesheet" href="../../css/medication.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <div class="container mt-4">
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="../profile.html"><img src="../../images/profile.png" alt="Profile" class="nav-icon"></a>
+            </div>
+        </div>
+    </nav>
+    <div class="content-container">
         <div class="mb-4">
-            <a href="../menu.html" class="btn btn-secondary">&larr; Back to Menu</a>
+            <a href="../menu.html" class="back-button">
+                ← Back to Menu
+            </a>
         </div>
 
-        <div class="d-flex align-items-center justify-content-center mb-4">
-            <img src="../../images/mic.png" alt="Microphone Icon" class="me-2" style="width: 60px; height: 60px;">
-            <div class="bg-secondary text-white rounded-pill px-4 py-2">
-                Here are your personal medications!
+        <!-- Upcoming Medication Alert -->
+        <div class="alert-box">
+            <div class="alert-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="alert-content">
+                <h4>Upcoming Medication</h4>
+                <p>Take Paracetamol in 30 minutes</p>
             </div>
         </div>
 
-        <div id="medicationList" class="mb-4">
-            <div class="border rounded p-3 mb-3 medication-item">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <p class="mb-1"><strong>Medication:</strong> Ibuprofen</p>
-                        <p class="mb-1"><strong>Dosage:</strong> 2 Tablets</p>
-                        <p class="mb-1"><strong>Frequency:</strong> Twice a day, after meals</p>
+        <!-- Medications List -->
+        <div class="medication-list">
+            <!-- Medication Card 1 -->
+            <div class="medication-card">
+                <div class="medication-header">
+                    <div class="medication-title">
+                        <h3>Ibuprofen</h3>
+                        <span class="next-dose">Next dose in 2 hours</span>
                     </div>
-                    <i class="fas fa-trash fa-2x text-danger delete-icon" onclick="confirmDelete(this)"></i>
+                    <div class="medication-actions">
+                        <button class="action-btn edit-btn">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="medication-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Dosage</span>
+                        <span class="detail-value">2 Tablets</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Frequency</span>
+                        <span class="detail-value">Twice a day, after meals</span>
+                    </div>
+                </div>
+                <div class="medication-instructions">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Take with water</span>
+                </div>
+                <div class="medication-status">
+                    <span class="status-badge active">
+                        <i class="fas fa-check"></i> Active
+                    </span>
                 </div>
             </div>
-            <div class="border rounded p-3 mb-3 medication-item">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <p class="mb-1"><strong>Medication:</strong> Amoxicillin</p>
-                        <p class="mb-1"><strong>Dosage:</strong> 1 Tablet</p>
-                        <p class="mb-1"><strong>Frequency:</strong> Once a day</p>
+
+            <!-- Medication Card 2 -->
+            <div class="medication-card">
+                <div class="medication-header">
+                    <div class="medication-title">
+                        <h3>Amoxicillin</h3>
+                        <span class="next-dose">Next dose in 5 hours</span>
                     </div>
-                    <i class="fas fa-trash fa-2x text-danger delete-icon" onclick="confirmDelete(this)"></i>
+                    <div class="medication-actions">
+                        <button class="action-btn edit-btn">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="medication-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Dosage</span>
+                        <span class="detail-value">1 Tablet</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Frequency</span>
+                        <span class="detail-value">Once a day</span>
+                    </div>
+                </div>
+                <div class="medication-instructions">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Take with or without food</span>
+                </div>
+                <div class="medication-status">
+                    <span class="status-badge active">
+                        <i class="fas fa-check"></i> Active
+                    </span>
                 </div>
             </div>
-            <div class="border rounded p-3 mb-3 medication-item">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <p class="mb-1"><strong>Medication:</strong> Paracetamol</p>
-                        <p class="mb-1"><strong>Dosage:</strong> 3 Tablets</p>
-                        <p class="mb-1"><strong>Frequency:</strong> Thrice a day, after meals</p>
+
+            <!-- Medication Card 3 -->
+            <div class="medication-card">
+                <div class="medication-header">
+                    <div class="medication-title">
+                        <h3>Paracetamol</h3>
+                        <span class="next-dose urgent">Next dose in 30 minutes</span>
                     </div>
-                    <i class="fas fa-trash fa-2x text-danger delete-icon" onclick="confirmDelete(this)"></i>
+                    <div class="medication-actions">
+                        <button class="action-btn edit-btn">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn delete-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="medication-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Dosage</span>
+                        <span class="detail-value">3 Tablets</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Frequency</span>
+                        <span class="detail-value">Thrice a day, after meals</span>
+                    </div>
+                </div>
+                <div class="medication-instructions">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Do not take on empty stomach</span>
+                </div>
+                <div class="medication-status">
+                    <span class="status-badge active">
+                        <i class="fas fa-check"></i> Active
+                    </span>
                 </div>
             </div>
         </div>
-        <div class="mb-4 d-flex justify-content-center">
-            <a href="add_medications.html" class="btn btn-primary">Add New Medication</a>
+
+        <!-- Add New Medication Button -->
+        <div class="add-medication-container">
+            <a href="add_medications.html" class="add-medication-btn">
+                <i class="fas fa-plus"></i> Add New Medication
+            </a>
         </div>
-        
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        function confirmDelete(element) {
-            if (confirm("Are you sure you want to delete this medication?")) {
-                element.closest('.medication-item').remove();
+        // Same notification toggle script as menu.html
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
+            
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
             }
         }
     </script>

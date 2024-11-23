@@ -1,46 +1,258 @@
-body {
-    background-color: #ffffff;
-    font-family: Arial, sans-serif;
+
+/* Alert Styles */
+.alert-box {
+    background-color: #e7f3ff;
+    border-left: 4px solid #0d6efd;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-icon {
+    background-color: #0d6efd;
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-content h4 {
+    margin: 0 0 5px 0;
+    color: #0d6efd;
+}
+
+.alert-content p {
+    margin: 0;
+    color: #666;
+}
+
+/* Medication List Styles */
+.medication-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.medication-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #4FB3A3;
+}
+
+.medication-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.medication-title h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+    font-size: 20px;
+}
+
+.next-dose {
+    font-size: 14px;
+    color: #666;
+}
+
+.next-dose.urgent {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.medication-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #f8f9fa;
+}
+
+.edit-btn {
+    color: #4FB3A3;
+}
+
+.delete-btn {
+    color: #dc3545;
+}
+
+.medication-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.detail-value {
+    font-size: 16px;
     color: #333;
 }
 
-.container {
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.medication-instructions {
+    background-color: #fff8e6;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #856404;
 }
 
-.fas {
-    font-size: 25px; 
-    vertical-align: middle;
+.medication-status {
+    display: flex;
+    gap: 8px;
 }
 
-.microphone-icon {
-    width: 60px;
-    height: 60px;
-    margin-right: 10px;
-    margin-top: -25px;
-    vertical-align: middle;
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 14px;
 }
 
-.notification {
-    display: none;
-    position: fixed;
-    top: 20%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #28a745;
+.status-badge.active {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* Add Medication Button Styles */
+.add-medication-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.add-medication-btn {
+    background-color: #4FB3A3;
     color: white;
-    padding: 20px 30px;
+    padding: 12px 24px;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-    font-size: 18px;
-    font-weight: bold;
-    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    transition: background-color 0.2s;
 }
 
+.add-medication-btn:hover {
+    background-color: #45a192;
+}
 
+.medication-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 16px;
+    color: #666;
+    font-weight: 500;
+}
+
+.form-control {
+    padding: 12px;
+    font-size: 16px;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.med-notification {
+    display: none; /* Initially hidden */
+    background-color: #e8f5e9; /* Light green */
+    color: #2e7d32; /* Dark green text */
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .medication-details {
+        grid-template-columns: 1fr;
+    }
+
+    .medication-card {
+        padding: 15px;
+    }
+
+    .medication-title h3 {
+        font-size: 18px;
+    }
+}
+
+/* Accessibility Improvements */
+.action-btn:focus,
+.add-medication-btn:focus {
+    outline: 2px solid #4FB3A3;
+    outline-offset: 2px;
+}
+
+/* Animation for New Items */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.medication-card {
+    animation: fadeIn 0.3s ease-out;
+}

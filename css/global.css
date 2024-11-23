@@ -1,0 +1,180 @@
+html {
+    overflow-y: scroll; /* Ensures all pages have a consistent scrollbar */
+}
+
+body {
+    background-color: #f9f9f9;
+    padding-top: 60px;
+    font-family: 'Arial', sans-serif; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+.navbar {
+    background-color: #4FB3A3;
+    padding: 0; /* Remove padding */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 68px; /* Already defined, just ensure this is consistent */
+    display: flex; /* Ensure items align properly */
+    align-items: center; /* Center-align vertically */
+}
+
+.navbar .container {
+    width: 100%;          /* Change from 500px to 100% */
+    max-width: 500px;     /* Add max-width instead */
+    margin: 0 auto;
+    padding: 12px 16px;
+    box-sizing: border-box; /* Ensure padding is included in width */
+}
+
+.content-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+.navbar-logo {
+    position: absolute;
+    left: 20px; /* Fixed distance from left */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    margin: 0;
+}
+
+.nav-icons {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: fit-content; 
+    margin: 0;
+    padding: 0;
+    height: 35px; 
+}
+
+.notification-container {
+    position: relative;
+    margin-right: 0; 
+}
+
+.nav-icon {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.notification-container {
+    position: relative;
+    margin-right: 15px;
+}
+
+.notifications-panel {
+    position: absolute;
+    top: 45px;
+    right: -10px;
+    width: 300px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.notifications-panel.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.notification-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.notifications-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.notification-item.unread {
+    background-color: #f0f7ff;
+}
+
+.notification-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #0d6efd;
+    border-radius: 50%;
+    margin-top: 6px;
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-text {
+    margin: 0;
+    font-size: 20px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.notification-time {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-top: 4px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    background-color: #4FB3A3;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 18px;
+    transition: background-color 0.2s;
+}
+
+.back-button:hover {
+    background-color: #45a192;
+}
