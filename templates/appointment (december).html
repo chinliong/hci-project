@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Medical Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/appointment.css">
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Upcoming appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Time to take your medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Your lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="profile.html"><img src="../images/profile.png" alt="Profile" class="nav-icon"></a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="mb-4">
+            <a href="menu.html" class="back-button">
+                ← Back to Menu
+            </a>
+        </div>
+        <div class="appointments-header">
+            <h1>Your Appointments</h1>
+            <div class="month-selector">
+                <button class="month-nav" onclick="window.location.href='appointment.html';">←</button>
+                <h2>December 2024</h2>
+                <button class="month-nav">→</button>
+            </div>
+        </div>
+    
+        <div class="calendar">
+            <div class="calendar-header">
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div>
+                <div class="weekday">Fri</div>
+                <div class="weekday">Sat</div>
+                <div class="weekday">Sun</div>
+            </div>
+    
+            <div class="calendar-grid">
+                <!-- Week 1 (Dec 1-7) -->
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date"></span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date"></span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date"></span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">1</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">2</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">3</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">4</span>
+                    </div>
+                </div>
+    
+                <!-- Week 2 (Dec 8-14) -->
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">5</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">6</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">7</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">8</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">9</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">10</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">11</span>
+                    </div>
+                </div>
+    
+                <!-- Week 3 (Dec 15-21) -->
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">12</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">13</span>
+                        <div class="appointment-card">
+                            <div class="appointment-time">1:10 PM</div>
+                            <div class="appointment-type">MRI Scan</div>
+                            <div class="appointment-location">Tan Tock Seng Hospital</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">14</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">15</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">16</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">17</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">18</span>
+                    </div>
+                </div>
+    
+                <!-- Week 4 (Dec 22-28) -->
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">19</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">20</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">21</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">22</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">23</span>
+                        <div class="appointment-card">
+                            <div class="appointment-time">8:45 AM</div>
+                            <div class="appointment-type">Dr Consult</div>
+                            <div class="appointment-location">Tan Tock Seng Hospital</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">24</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">25</span>
+                    </div>
+                </div>
+    
+                <!-- Week 5 (Dec 29-Jan 4) -->
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">26</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">27</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">28</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">29</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">30</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date">31</span>
+                    </div>
+                </div>
+                <div class="calendar-day">
+                    <div class="calendar-day-content">
+                        <span class="date"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <div class="upcoming-appointments">
+                    <h2>Upcoming Appointments</h2>
+                    <div class="appointment-list">
+                        <div class="appointment-item">
+                            <div class="appointment-date">
+                                <div class="month">DEC</div>
+                                <div class="day">13</div>
+                            </div>
+                            <div class="appointment-details">
+                                <h3>MRI Scan</h3>
+                                <p class="time">1:10 PM</p>
+                                <p class="location">Tan Tock Seng Hospital</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="reschedule-btn">Reschedule</button>
+                                <button class="cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="appointment-item">
+                            <div class="appointment-date">
+                                <div class="month">DEC</div>
+                                <div class="day">23</div>
+                            </div>
+                            <div class="appointment-details">
+                                <h3>Doctor Consult</h3>
+                                <p class="time">8:45 AM</p>
+                                <p class="location">Tan Tock Seng Hospital</p>
+                            </div>
+                            <div class="appointment-actions">
+                                <button class="reschedule-btn">Reschedule</button>
+                                <button class="cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div>
+
+    </div>
+</body>
+</html>
