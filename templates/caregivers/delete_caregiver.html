@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Caregiver</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="../../css/caregivers.css">
     <link rel="stylesheet" href="../../css/global.css">
 
@@ -72,9 +73,7 @@
                     <h3>Ethan Hunt</h3>
                     <p class="caregiver-relation">Father</p>
                 </div>
-                <button onclick="confirmDelete('caregiver1', 'Ethan Hunt')" class="delete-button">
-                    Delete
-                </button>
+                <button class="delete-button">Delete</button>
             </div>
 
             <div class="caregiver-delete-card" id="caregiver2">
@@ -85,9 +84,7 @@
                     <h3>James Bond</h3>
                     <p class="caregiver-relation">Son</p>
                 </div>
-                <button onclick="confirmDelete('caregiver2', 'James Bond')" class="delete-button">
-                    Delete
-                </button>
+                <button class="delete-button">Delete</button>
             </div>
 
             <div class="caregiver-delete-card" id="caregiver3">
@@ -98,9 +95,23 @@
                     <h3>John Wick</h3>
                     <p class="caregiver-relation">Grandson</p>
                 </div>
-                <button onclick="confirmDelete('caregiver3', 'John Wick')" class="delete-button">
-                    Delete
-                </button>
+                <button class="delete-button">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="delete-modal">
+        <div class="delete-modal-content">
+            <div class="delete-modal-header">
+                <div class="delete-modal-icon">
+                    <i class="fas fa-trash"></i>
+                </div>
+                <h3 class="delete-modal-title">Delete Caregiver</h3>
+            </div>
+            <p class="delete-modal-message">Are you sure you want to delete <span id="caregiverName"></span> from your caregivers?</p>
+            <div class="delete-modal-actions">
+                <button class="delete-modal-btn cancel" onclick="hideDeleteModal()">Cancel</button>
+                <button class="delete-modal-btn delete" id="deleteCaregiver">Delete</button>
             </div>
         </div>
     </div>
@@ -132,16 +143,41 @@
             }
         }
 
-        function confirmDelete(caregiverId, caregiverName) {
-            if (confirm(`Are you sure you want to delete ${caregiverName} from your caregivers list?`)) {
-                // Remove the caregiver card
-                const caregiverElement = document.getElementById(caregiverId);
-                caregiverElement.style.opacity = '0';
+        function deleteCaregiver(element) {
+            const caregiverCard = element.closest('.caregiver-delete-card');
+            const caregiverName = caregiverCard.querySelector('.caregiver-info h3').textContent;
+            showDeleteModal(caregiverName, () => {
+                caregiverCard.style.opacity = '0';
                 setTimeout(() => {
-                    caregiverElement.remove();
-                    showDeleteSuccess();
+                    caregiverCard.remove();
+                    const successMessage = document.getElementById('deleteSuccessMessage');
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 2000);
                 }, 300);
-            }
+            });
+        }
+
+        function showDeleteModal(caregiverName, onConfirm) {
+            const modal = document.getElementById('deleteModal');
+            const nameSpan = document.getElementById('caregiverName');
+            const confirmBtn = document.getElementById('deleteCaregiver');
+            
+            nameSpan.textContent = caregiverName;
+            modal.style.display = 'block';
+            
+            confirmBtn.replaceWith(confirmBtn.cloneNode(true));
+            
+            document.getElementById('deleteCaregiver').addEventListener('click', () => {
+                hideDeleteModal();
+                onConfirm();
+            });
+        }
+
+        function hideDeleteModal() {
+            const modal = document.getElementById('deleteModal');
+            modal.style.display = 'none';
         }
 
         function showDeleteSuccess() {
@@ -151,6 +187,12 @@
                 successMessage.style.display = 'none';
             }, 2000);
         }
+
+        document.querySelectorAll('.delete-button').forEach(button => {
+            button.onclick = function() {
+                deleteCaregiver(this);
+            };
+        });
     </script>
 </body>
 </html>

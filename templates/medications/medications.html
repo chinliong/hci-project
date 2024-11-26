@@ -191,6 +191,22 @@
         </div>
     </div>
 
+    <div id="deleteModal" class="delete-modal">
+        <div class="delete-modal-content">
+            <div class="delete-modal-header">
+                <div class="delete-modal-icon">
+                    <i class="fas fa-trash"></i>
+                </div>
+                <h3 class="delete-modal-title">Delete Medication</h3>
+            </div>
+            <p class="delete-modal-message">Are you sure you want to delete <span id="medicationName"></span> from your medications?</p>
+            <div class="delete-modal-actions">
+                <button class="delete-modal-btn cancel" onclick="hideDeleteModal()">Cancel</button>
+                <button class="delete-modal-btn delete" id="confirmDelete">Delete</button>
+            </div>
+        </div>
+    </div>
+
     <div id="deleteSuccessMessage" class="delete-success-message">
         Medication deleted successfully
     </div>
@@ -220,15 +236,34 @@
         function deleteMedication(element) {
             const medicationCard = element.closest('.medication-card');
             const medicationName = medicationCard.querySelector('.medication-title h3').textContent;
-
-            if (confirm(`Are you sure you want to delete ${medicationName} from your medications?`)) {
-                // Fade out animation
+            showDeleteModal(medicationName, () => {
                 medicationCard.style.opacity = '0';
                 setTimeout(() => {
                     medicationCard.remove();
                     showDeleteSuccess();
                 }, 300);
-            }
+            });
+        }
+
+        function showDeleteModal(medicationName, onConfirm) {
+            const modal = document.getElementById('deleteModal');
+            const nameSpan = document.getElementById('medicationName');
+            const confirmBtn = document.getElementById('confirmDelete');
+            
+            nameSpan.textContent = medicationName;
+            modal.style.display = 'block';
+            
+            confirmBtn.replaceWith(confirmBtn.cloneNode(true));
+            
+            document.getElementById('confirmDelete').addEventListener('click', () => {
+                hideDeleteModal();
+                onConfirm();
+            });
+        }
+
+        function hideDeleteModal() {
+            const modal = document.getElementById('deleteModal');
+            modal.style.display = 'none';
         }
 
         function showDeleteSuccess() {
@@ -239,7 +274,6 @@
             }, 2000);
         }
 
-        // Update each delete button with onclick handler
         document.querySelectorAll('.delete-btn').forEach(button => {
             button.onclick = function() {
                 deleteMedication(this);
