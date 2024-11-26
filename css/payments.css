@@ -251,6 +251,9 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     margin-top: 20px;
     animation: fadeIn 0.3s ease-out;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .payment-amount {
@@ -289,13 +292,16 @@
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 24px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
 }
-
 .detail-row {
     display: flex;
     justify-content: space-between;
     padding: 8px 0;
     border-bottom: 1px solid #dee2e6;
+    gap: 20px; 
 }
 
 .detail-row:last-child {
@@ -305,10 +311,12 @@
 .detail-label {
     font-weight: 600;
     color: #333;
+    min-width: 120px; 
 }
 
 .detail-value {
     color: #666;
+    text-align: right; 
 }
 
 .confirm-action {
