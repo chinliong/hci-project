@@ -231,6 +231,37 @@ body {
     color: #dc3545;
 }
 
+/* For toggling between list and calendar */
+.view-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+.view-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+}
+
+.view-toggle-btn:hover {
+    background-color: #f8f9fa;
+}
+
+.view-icon {
+    width: 16px;
+    height: 16px;
+}
+
 @media (max-width: 768px) {
     .calendar {
         padding: 10px;
