@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Companion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/menu.css">
+    <link rel="stylesheet" href="../../css/global.css">
+</head>
+<body>
+    <nav class="navbar sticky-top">
+        <div class="container">
+            <img src="../../images/logo.png" alt="Logo" class="navbar-logo">
+            <div class="nav-icons">
+                <div class="notification-container">
+                    <img src="../../images/notification.png" alt="Notifications" class="nav-icon" onclick="toggleNotifications()">
+                    <div id="notifications-panel" class="notifications-panel">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="notifications-list">
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Ah Pa appointment with Dr. Smith tomorrow at 10:00 AM</p>
+                                    <span class="notification-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-dot"></div>
+                                <div class="notification-content">
+                                    <p class="notification-text">Ah Pa to take medication: Paracetamol</p>
+                                    <span class="notification-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Ah Pa's lab results are ready for viewing</p>
+                                    <span class="notification-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <p class="notification-text">Payment for last appointment successfully processed</p>
+                                    <span class="notification-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="profile.html"><img src="../../images/profile.png" alt="Profile" class="nav-icon"></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-container mt-4">
+        <!-- Header Section -->
+            <div class="welcome-section">
+                <h1 id="welcome-text" class="welcome-text">Hi there, Ethan! 👋</h1>
+                <p id="welcome-subtitle" class="welcome-subtitle">How can we assist you today?</p>
+            </div>  
+
+        <!-- Buttons Section -->
+        <div class="row">
+            <!-- Menu Buttons -->
+            <div class="quick-links-grid">
+                <a href="../change_language.html" class="quick-link-card">
+                    <img src="../../images/language.png" alt="Change Language Icon" class="quick-link-icon">
+                    <p id="change-language-text">Change Language</p>
+                </a>
+                
+                <a href="../appointment.html" class="quick-link-card">
+                    <img src="../../images/appointments.png" alt="Appointments Icon" class="quick-link-icon">
+                    <p id="manage-appointments-text">Appointments</p>
+                </a>
+                
+                <a href="../medications/medications.html" class="quick-link-card">
+                    <img src="../../images/medication.png" alt="Medications Icon" class="quick-link-icon">
+                    <p id="manage-medications-text">Medications</p>
+                </a>
+                
+                <a href="../caregivers/caregivers.html" class="quick-link-card">
+                    <img src="../../images/caregiver.png" alt="Caregivers Icon" class="quick-link-icon">
+                    <p id="manage-caregivers-text">Caregivers</p>
+                </a>
+                
+                <a href="../payments/payments.html" class="quick-link-card">
+                    <img src="../../images/payment.png" alt="Payments Icon" class="quick-link-icon">
+                    <p id="bills-payments-text">Payments</p>
+                </a>
+                
+                <a href="../reminders/reminders.html" class="quick-link-card">
+                    <img src="../../images/reminder.png" alt="Reminders Icon" class="quick-link-icon">
+                    <p id="manage-reminders-text">Reminders</p>
+                </a>
+            </div>
+        </div>
+
+<div class="feature-banner">
+    <div class="banner-content">
+        <div class="banner-text">
+            <span class="new-tag">NEW</span>
+            <h3 id="voice-control-text">Try Voice Commands!</h3>
+            <p id="voice-control-subtitle">Just tap the microphone to start</p>
+        </div>
+        <img src="../../images/mic.png" alt="Voice Assistant" class="banner-icon" onclick="startAnimation()">
+    </div>
+</div>
+
+        <div id="wave-container">
+            <!-- Waves will be added by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                welcomeText: "Hi there, Ethan! 👋",
+                welcomeSubtitle: "How can we assist you today?",
+                changeLanguage: "Change Language",
+                manageAppointments: "Manage Appointments",
+                manageMedications: "Manage Medications",
+                manageCaregivers: "Manage Elderlies",
+                billsPayments: "Bills & Payments",
+                manageMedicationReminders: "Manage Medication Reminders",
+                voicecontrolText: "Try Voice Commands!",
+                voicecontrolSubtitle: "Just tap the microphone to start",
+                notifications: {
+                    title: "Notifications",
+                    appointment: "Upcoming appointment with Dr. Smith tomorrow at 10:00 AM",
+                    medication: "Time to take your medication: Paracetamol",
+                    labResults: "Your lab results are ready for viewing",
+                    payment: "Payment for last appointment successfully processed",
+                    timeAgo: {
+                        hours: "hours ago",
+                        yesterday: "Yesterday",
+                        days: "days ago"
+                    }
+                }
+            },
+            zh: {
+                welcomeText: "你好, Ethan! 👋",
+                welcomeSubtitle: "今天我能为您做什么?",
+                changeLanguage: "更改语言",
+                manageAppointments: "管理预约",
+                manageMedications: "管理药物",
+                manageCaregivers: "管理老年人",
+                billsPayments: "账单和支付",
+                manageMedicationReminders: "管理提醒药物",
+                voicecontrolText: "尝试语音命令!",
+                voicecontrolSubtitle: "只需点击麦克风即可开始",
+                notifications: {
+                    title: "通知",
+                    appointment: "明天上午10:00与史密斯医生的预约",
+                    medication: "该服用药物了：扑热息痛",
+                    labResults: "您的化验结果已准备就绪",
+                    payment: "上次预约的付款已成功处理",
+                    timeAgo: {
+                        hours: "小时前",
+                        yesterday: "昨天",
+                        days: "天前"
+                    }
+                }
+            },
+            ms: {
+                welcomeText: "Hai, Ethan! 👋",
+                welcomeSubtitle: "Bagaimana kami boleh membantu anda hari ini?",
+                changeLanguage: "Tukar Bahasa",
+                manageAppointments: "Urus Janji Temu",
+                manageMedications: "Urus Ubat-Ubatan",
+                manageCaregivers: "Uruskan Pengasuh",
+                billsPayments: "Bil & Pembayaran",
+                manageMedicationReminders: "Urus Peringatan Ubat",
+                voicecontrolText: "Cuba Perintah Suara!",
+                voicecontrolSubtitle: "Ketik mikrofon untuk mula",
+                notifications: {
+                    title: "Pemberitahuan",
+                    appointment: "Temu janji akan datang dengan Dr. Smith esok pada 10:00 pagi",
+                    medication: "Masa untuk mengambil ubat: Paracetamol",
+                    labResults: "Keputusan makmal anda sedia untuk dilihat",
+                    payment: "Pembayaran untuk temu janji terakhir berjaya diproses",
+                    timeAgo: {
+                        hours: "jam yang lalu",
+                        yesterday: "Semalam",
+                        days: "hari yang lalu"
+                    }
+                }
+            },
+            ta: {
+                welcomeText: "வணக்கம், Ethan! 👋",
+                welcomeSubtitle: "இன்று உங்களுக்கு என்ன உதவ முடியும்?",
+                changeLanguage: "மொழியை மாற்றவும்",
+                manageAppointments: "அரங்குகளை நிர்வகிக்கவும்",
+                manageMedications: "மருந்துகளை நிர்வகிக்கவும்",
+                manageCaregivers: "பராமரிப்பாளரை நிர்வகிக்கவும்",
+                billsPayments: "கட்டணங்கள் & பில்கள்",
+                manageMedicationReminders: "மருந்து நினைவூட்டல்களை நிர்வகிக்கவும்",
+                voicecontrolText: "குரல் கட்டளைகளை முயற்சி செய்க!",
+                voicecontrolSubtitle: "மைக்ரோஃபோனை தொடர்க ஆரம்பிக்கவும்",
+                
+                notifications: {
+                    title: "அறிவிப்புகள்",
+                    appointment: "நாளை காலை 10:00 மணிக்கு டாக்டர் ஸ்மித் உடன் வரவிருக்கும் சந்திப்பு",
+                    medication: "மருந்து எடுக்க வேண்டிய நேரம்: பாராசிட்டமால்",
+                    labResults: "உங்கள் ஆய்வக முடிவுகள் பார்வையிட தயாராக உள்ளன",
+                    payment: "கடைசி சந்திப்புக்கான கட்டணம் வெற்றிகரமாக செயலாக்கப்பட்டது",
+                    timeAgo: {
+                        hours: "மணிநேரங்களுக்கு முன்பு",
+                        yesterday: "நேற்று",
+                        days: "நாட்களுக்கு முன்பு"
+                    }
+                }
+            },
+            hi: {
+                welcomeText: "नमस्ते, Ethan! 👋",
+                welcomeSubtitle: "आपका स्वागत है! 👋",
+                changeLanguage: "भाषा बदलें",
+                manageAppointments: "नियुक्तियों का प्रबंधन करें",
+                manageMedications: "दवाओं का प्रबंधन करें",
+                manageCaregivers: "देखभालकर्ता को प्रबंधित करें",
+                billsPayments: "बिल और भुगतान",
+                manageMedicationReminders: "दवा अनुस्मारक प्रबंधित करें",
+                voicecontrolText: "आवाज कमांड की कोशिश करें!",
+                voicecontrolSubtitle: "बस माइक्रोफोन पर टैप करें और शुरू करें",
+                notifications: {
+                    title: "सूचनाएं",
+                    appointment: "कल सुबह 10:00 बजे डॉ. स्मिथ के साथ आगामी नियुक्ति",
+                    medication: "दवा लेने का समय: पैरासिटामोल",
+                    labResults: "आपके लैब परिणाम देखने के लिए तैयार हैं",
+                    payment: "पिछली नियुक्ति के लिए भुगतान सफलतापूर्वक प्रोसेस किया गया",
+                    timeAgo: {
+                        hours: "घंटे पहले",
+                        yesterday: "कल",
+                        days: "दिन पहले"
+                    }
+                }
+            }
+        };
+
+        // Function to update the text based on the selected language
+        function updateLanguage() {
+            const selectedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            const text = translations[selectedLanguage] || translations.en;
+
+            document.getElementById('welcome-text').textContent = text.welcomeText;
+            document.getElementById('welcome-subtitle').textContent = text.welcomeSubtitle;
+            document.getElementById('change-language-text').textContent = text.changeLanguage;
+            document.getElementById('manage-appointments-text').textContent = text.manageAppointments;
+            document.getElementById('manage-medications-text').textContent = text.manageMedications;
+            document.getElementById('manage-caregivers-text').textContent = text.manageCaregivers;
+            document.getElementById('bills-payments-text').textContent = text.billsPayments;
+            document.getElementById('manage-reminders-text').textContent = text.manageMedicationReminders;
+            document.getElementById('voice-control-text').textContent = text.voicecontrolText;
+            document.getElementById('voice-control-subtitle').textContent = text.voicecontrolSubtitle;
+
+            updateNotifications();
+        }
+
+        function updateNotifications() {
+            const selectedLanguage = localStorage.getItem('selectedLanguage') || 'en';
+            const text = translations[selectedLanguage].notifications;
+
+            // Update notification title
+            document.querySelector('.notification-header h3').textContent = text.title;
+
+            // Update notification items
+            const notifications = [
+                {text: text.appointment, time: `2 ${text.timeAgo.hours}`, unread: true},
+                {text: text.medication, time: `5 ${text.timeAgo.hours}`, unread: true},
+                {text: text.labResults, time: text.timeAgo.yesterday, unread: false},
+                {text: text.payment, time: `2 ${text.timeAgo.days}`, unread: false}
+            ];
+
+            // const notificationsList = document.querySelector('.notifications-list');
+            // notificationsList.innerHTML = notifications.map(notif => `
+            //     <div class="notification-item${notif.unread ? ' unread' : ''}">
+            //         ${notif.unread ? '<div class="notification-dot"></div>' : ''}
+            //         <div class="notification-content">
+            //             <p class="notification-text">${notif.text}</p>
+            //             <span class="notification-time">${notif.time}</span>
+            //         </div>
+            //     </div>
+            // `).join('');
+        }
+
+        // Call the function on page load
+        updateLanguage();
+
+        // Wave animation function
+        function startAnimation() {
+            const waveContainer = document.getElementById('wave-container');
+            waveContainer.style.display = 'block';
+            
+            // Clear existing waves
+            waveContainer.innerHTML = '';
+            
+            // Add three waves
+            for (let i = 0; i < 3; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'wave';
+                wave.style.animationDelay = `${i * 0.5}s`;
+                waveContainer.appendChild(wave);
+            }
+
+            // Stop animation after 3 seconds
+            setTimeout(() => {
+                waveContainer.style.display = 'none';
+            }, 3000);
+        }
+
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('show');
+            
+            // Close panel when clicking outside
+            if (panel.classList.contains('show')) {
+                document.addEventListener('click', closeNotificationsOnClickOutside);
+            } else {
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+
+        function closeNotificationsOnClickOutside(event) {
+            const panel = document.getElementById('notifications-panel');
+            const notificationIcon = document.querySelector('.notification-container');
+            
+            if (!notificationIcon.contains(event.target)) {
+                panel.classList.remove('show');
+                document.removeEventListener('click', closeNotificationsOnClickOutside);
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
